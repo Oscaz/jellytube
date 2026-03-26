@@ -2,6 +2,11 @@
 
 A Manifest V3 browser extension (Firefox + Chrome) that adds a download button to YouTube videos, queuing them for download on your [Jellyfin](https://jellyfin.org) server via the [FinTube](https://github.com/herring-swe/fintube) plugin.
 
+# AI Disclosure
+This repo was created more or less purely with AI. Use at your own risk. Deliberate on your own ethics. I was just not bothered to write something manually that I knew could be one-shotted.
+
+Not tested with Firefox, but it should work in theory.
+
 ## Features
 
 - Download button on YouTube watch pages (next to Like/Share)
