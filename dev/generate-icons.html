@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  JellyTube - Icon Generator (development utility)
+  Open this file in a browser, then click each link to download the PNG icons.
+  Save them as icons/icon16.png, icons/icon48.png, icons/icon128.png
+  This file is NOT part of the extension package.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JellyTube Icon Generator</title>
+  <style>
+    body { font-family: sans-serif; padding: 24px; background: #1c1c1e; color: #f2f2f7; }
+    h1 { margin-bottom: 8px; }
+    p { color: #aeaeb2; margin-bottom: 24px; }
+    .icons { display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; }
+    .icon-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .icon-item span { font-size: 12px; color: #aeaeb2; }
+    a.dl-link {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 14px;
+      background: #00a4dc;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    a.dl-link:hover { background: #0085b2; }
+    canvas { border: 1px solid #3a3a3c; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>JellyTube Icon Generator</h1>
+  <p>Click each "Download" link and save the file into the <code>icons/</code> directory.</p>
+  <div class="icons" id="output"></div>
+
+  <script>
+    const SVG_SRC = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a4dc"/>
+      <stop offset="100%" stop-color="#0085b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="22" fill="url(#g)"/>
+  <rect x="59" y="20" width="10" height="54" rx="5" fill="white"/>
+  <path d="M34 62 L64 92 L94 62" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="24" y="100" width="80" height="10" rx="5" fill="white"/>
+  <circle cx="44" cy="120" r="4" fill="rgba(255,255,255,0.55)"/>
+  <circle cx="64" cy="120" r="4" fill="rgba(255,255,255,0.55)"/>
+  <circle cx="84" cy="120" r="4" fill="rgba(255,255,255,0.55)"/>
+</svg>`;
+
+    const sizes = [16, 48, 128];
+    const output = document.getElementById('output');
+    const blob = new Blob([SVG_SRC], { type: 'image/svg+xml' });
+    const svgUrl = URL.createObjectURL(blob);
+
+    sizes.forEach(size => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+
+        const dataUrl = canvas.toDataURL('image/png');
+
+        const item = document.createElement('div');
+        item.className = 'icon-item';
+
+        const label = document.createElement('span');
+        label.textContent = `icon${size}.png (${size}×${size})`;
+
+        const a = document.createElement('a');
+        a.className = 'dl-link';
+        a.href = dataUrl;
+        a.download = `icon${size}.png`;
+        a.textContent = 'Download';
+
+        item.appendChild(canvas);
+        item.appendChild(label);
+        item.appendChild(a);
+        output.appendChild(item);
+      };
+      img.src = svgUrl;
+    });
+  </script>
+</body>
+</html>

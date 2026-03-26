@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JellyTube</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="24" height="24" rx="5" fill="#00a4dc"/>
+      <path d="M12 4v10.17l-3.29-3.3-1.41 1.42L12 17l4.7-4.71-1.41-1.42L13 14.17V4h-1z" fill="white"/>
+      <rect x="5" y="18" width="14" height="2" rx="1" fill="white"/>
+    </svg>
+    <h1>JellyTube</h1>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="download" role="tab" aria-selected="true" aria-controls="tab-download">Download</button>
+    <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false" aria-controls="tab-settings">Settings</button>
+  </nav>
+
+  <!-- Download Tab -->
+  <section id="tab-download" class="tab-panel" role="tabpanel">
+    <div class="form-group">
+      <label for="video-url">YouTube URL or Video ID</label>
+      <input
+        type="text"
+        id="video-url"
+        placeholder="https://youtube.com/watch?v=... or dQw4w9WgXcQ"
+        spellcheck="false"
+        autocomplete="off"
+      >
+    </div>
+    <button id="download-btn" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 4v10.17l-3.29-3.3-1.41 1.42L12 17l4.7-4.71-1.41-1.42L13 14.17V4h-1z"/>
+        <rect x="5" y="18" width="14" height="2" rx="1"/>
+      </svg>
+      Download to Jellyfin
+    </button>
+    <p id="download-status" class="status-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Settings Tab -->
+  <section id="tab-settings" class="tab-panel" role="tabpanel" hidden>
+    <div class="form-group">
+      <label for="server-url">Jellyfin Server URL</label>
+      <input type="text" id="server-url" placeholder="http://192.168.1.100:8096" spellcheck="false" autocomplete="off">
+      <small>HTTP is allowed for local/self-hosted servers.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" autocomplete="username">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="current-password">
+    </div>
+
+    <div class="form-group">
+      <label for="library-path">Target Library Path</label>
+      <input type="text" id="library-path" placeholder="/mnt/media/Youtube" spellcheck="false" autocomplete="off">
+      <small>Server-side path passed to FinTube as <code>targetlibrary</code>.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="resolution">Default Resolution</label>
+      <select id="resolution">
+        <option value="360">360p</option>
+        <option value="480">480p</option>
+        <option value="720">720p</option>
+        <option value="1080" selected>1080p</option>
+        <option value="1440">1440p</option>
+        <option value="2160">2160p (4K)</option>
+        <option value="best">Best available</option>
+      </select>
+    </div>
+
+    <div class="form-group form-group-inline">
+      <input type="checkbox" id="prefer-free-format">
+      <label for="prefer-free-format">Prefer free formats (WebM/Opus over MP4/AAC)</label>
+    </div>
+
+    <div class="form-group form-group-inline">
+      <input type="checkbox" id="use-creator-folder">
+      <label for="use-creator-folder">Use creator name as subfolder</label>
+    </div>
+
+    <div class="form-group">
+      <label for="filename-template">Output Filename Template</label>
+      <input type="text" id="filename-template" placeholder="%(title)s [%(id)s]" spellcheck="false" autocomplete="off">
+      <small>yt-dlp variables: <code>%(title)s</code> <code>%(uploader)s</code> <code>%(upload_date)s</code> <code>%(id)s</code></small>
+    </div>
+
+    <div class="btn-row">
+      <button id="save-settings-btn" class="btn btn-primary">Save Settings</button>
+      <button id="test-connection-btn" class="btn btn-secondary">Test Connection</button>
+    </div>
+    <p id="settings-status" class="status-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
